@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marinardt Advisors LLC — Cybersecurity Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1F44;
+    --navy-deep: #060f22;
+    --orange: #E8650A;
+    --orange-light: #F47C2A;
+    --cream: #FAF8F4;
+    --text: #1A1A2E;
+    --muted: #5A6070;
+    --border: rgba(10,31,68,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-cta {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 55%;
+    height: 120%;
+    background: var(--navy);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-body {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2rem;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--navy-deep); transform: translateY(-1px); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .threat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideIn 0.6s ease both;
+  }
+
+  .threat-card:nth-child(1) { animation-delay: 0.1s; }
+  .threat-card:nth-child(2) { animation-delay: 0.2s; }
+  .threat-card:nth-child(3) { animation-delay: 0.3s; }
+  .threat-card:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .threat-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(232,101,10,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .threat-icon svg { width: 18px; height: 18px; stroke: var(--orange); fill: none; stroke-width: 1.8; }
+
+  .threat-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.15rem;
+  }
+
+  .threat-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--navy);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .trust-item svg { width: 16px; height: 16px; stroke: var(--orange); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* RISK SECTION */
+  .risk-section { background: #fff; }
+
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .risk-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .risk-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .risk-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(10,31,68,0.08); }
+  .risk-card:hover::after { transform: scaleX(1); }
+
+  .risk-card-icon {
+    width: 40px; height: 40px;
+    background: rgba(232,101,10,0.1);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .risk-card-icon svg { width: 20px; height: 20px; stroke: var(--orange); fill: none; stroke-width: 1.8; }
+
+  .risk-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .risk-card p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* HOW IT WORKS */
+  .steps-section { background: var(--cream); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 2rem; right: 2rem;
+    height: 1px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .step {
+    padding: 0 1.5rem 0 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 3.5rem; height: 3.5rem;
+    background: var(--navy);
+    color: #fff;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .step-num::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(10,31,68,0.15);
+  }
+
+  .step h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* DELIVERABLES */
+  .deliverables-section { background: var(--navy); }
+  .deliverables-section h2 { color: #fff; }
+  .deliverables-section .section-label { color: var(--orange); }
+  .deliverables-section .section-lead { color: rgba(255,255,255,0.6); }
+
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .deliverable {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .deliverable:hover { background: rgba(255,255,255,0.08); }
+
+  .deliverable-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1px solid rgba(232,101,10,0.4);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  .deliverable h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .deliverable p { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ABOUT */
+  .about-section { background: #fff; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-stat-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat {
+    border-left: 2px solid var(--orange);
+    padding-left: 1rem;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+  .about-right p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-right p strong { color: var(--navy); font-weight: 500; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--cream);
+    text-align: center;
+    padding: 7rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'SECURE';
+    position: absolute;
+    font-family: 'DM Serif Display', serif;
+    font-size: 14rem;
+    color: rgba(10,31,68,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-inner { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; }
+
+  .cta-inner h2 { margin-bottom: 1rem; }
+
+  .cta-inner p { color: var(--muted); margin-bottom: 2.5rem; font-size: 1.05rem; }
+
+  .cta-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.25rem;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cta-email:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .cta-email svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+
+  .cta-sub {
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-deep);
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  footer p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero::before { display: none; }
+    .hero { padding: 6rem 1.25rem 4rem; background: linear-gradient(135deg, var(--cream) 50%, var(--navy) 50%); background: var(--cream); }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .deliverables-grid { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    section { padding: 4rem 1.25rem; }
+  }
+
+  /* FADE IN */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Marinardt<span>.</span></a>
+  <a href="mailto:info@marinardt.com" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Cybersecurity Advisory</div>
+      <h1>Your business is more exposed than you <em>think.</em></h1>
+      <p class="hero-body">Marinardt Advisors delivers plain-language security assessments that show small and mid-size businesses exactly where they're vulnerable — and what to do about it.</p>
+      <a href="mailto:info@marinardt.com" class="hero-cta">
+        Start the Conversation
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="#fff" fill="none" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="threat-card">
+        <div class="threat-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+        </div>
+        <div>
+          <div class="threat-label">Email Spoofing</div>
+          <div class="threat-sub">Attackers impersonating your domain to defraud customers</div>
+        </div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="threat-label">Expired Certificates</div>
+          <div class="threat-sub">SSL gaps that destroy customer trust overnight</div>
+        </div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="threat-label">Credential Exposure</div>
+          <div class="threat-sub">Staff passwords circulating in breach databases right now</div>
+        </div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        </div>
+        <div>
+          <div class="threat-label">Domain Impersonation</div>
+          <div class="threat-sub">Lookalike domains used to intercept your payments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    Non-intrusive — no network access required
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    Plain-language findings — no jargon
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    5-business-day turnaround
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    New Jersey based
+  </div>
+</div>
+
+<!-- RISK AREAS -->
+<section class="risk-section">
+  <div class="section-inner">
+    <div class="section-label">What We Assess</div>
+    <h2>Four areas where most small businesses have gaps</h2>
+    <p class="section-lead">Our External Threat Exposure Assessment examines the parts of your digital presence that are visible to attackers right now — without touching your internal systems.</p>
+    <div class="risk-grid fade-up">
+      <div class="risk-card">
+        <div class="risk-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h3>Email Security</h3>
+        <p>SPF, DKIM, and DMARC configuration review. We identify whether your domain can be spoofed by attackers to commit fraud against your customers and vendors.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        </div>
+        <h3>Domain Intelligence</h3>
+        <p>SSL certificate review, WHOIS history, subdomain enumeration, and lookalike domain detection. Identifies brand impersonation risks before attackers exploit them.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Credential Exposure</h3>
+        <p>Cross-referenced against known breach databases. We identify which employee email addresses have been compromised — and how recently.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Risk Scoring</h3>
+        <p>Every finding is color-coded by severity. You receive a consolidated risk score, an executive summary, and a prioritized remediation roadmap — including Quick Wins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section">
+  <div class="section-inner">
+    <div class="section-label">How It Works</div>
+    <h2>Simple. Fast. No disruption to your business.</h2>
+    <p class="section-lead">The entire process is non-intrusive. We never need access to your network, systems, or employees.</p>
+    <div class="steps fade-up">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>You reach out</h3>
+        <p>Send us a message with your domain name. We'll confirm scope and send you a Statement of Work same day.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Sign & pay</h3>
+        <p>E-sign the SOW and complete payment. That's the only thing we need from you to get started.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>We assess</h3>
+        <p>Our passive reconnaissance tools analyze your external footprint across all four assessment areas.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>You get answers</h3>
+        <p>Within 5 business days you receive your full report — a plain-language PDF with clear, prioritized next steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables-section">
+  <div class="section-inner">
+    <div class="section-label">What You Receive</div>
+    <h2>A report built for business owners, not IT departments.</h2>
+    <p class="section-lead">Everything is in one PDF. No confusing dashboards, no ongoing logins, no bloat.</p>
+    <div class="deliverables-grid fade-up">
+      <div class="deliverable">
+        <div class="deliverable-tag">Report</div>
+        <h3>Full Assessment Report</h3>
+        <p>Complete findings across all four areas with risk scores, severity ratings, and remediation guidance written in plain English.</p>
+      </div>
+      <div class="deliverable">
+        <div class="deliverable-tag">Summary</div>
+        <h3>Executive Summary</h3>
+        <p>A 1–2 page overview of your risk posture and the most important findings. Shareable with your leadership team or insurance provider.</p>
+      </div>
+      <div class="deliverable">
+        <div class="deliverable-tag">Register</div>
+        <h3>Findings Register</h3>
+        <p>Every finding itemized by severity, category, and recommended action. Critical and High findings are always addressed first.</p>
+      </div>
+      <div class="deliverable">
+        <div class="deliverable-tag">Roadmap</div>
+        <h3>Remediation Roadmap</h3>
+        <p>A prioritized action list organized by effort and impact. Includes clearly identified Quick Wins you can often address the same week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <div class="section-label">About Us</div>
+        <h2>Real-world experience. Straightforward advice.</h2>
+        <div class="about-stat-block">
+          <div class="stat">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Years in IT & security</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">18</div>
+            <div class="stat-label">Multi-site environments managed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">NJ</div>
+            <div class="stat-label">Based in New Jersey</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Day turnaround</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right fade-up">
+        <p>Marinardt Advisors LLC was founded to give small and mid-size businesses access to the kind of security guidance that was previously only available to large enterprises.</p>
+        <p>We've worked in real-world IT environments — managing multi-site infrastructure, responding to live security incidents, and building security programs from the ground up. We know what actual threats look like, because we've dealt with them firsthand.</p>
+        <p><strong>We don't run automated scans and hand you a report you can't read.</strong> Every assessment is reviewed, contextualized, and written so that a business owner — not just an IT professional — can understand their risk and take action.</p>
+        <p>Our assessments are advisory only. We tell you what's exposed and how to fix it. No scare tactics. No upsells you don't need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Get Started</div>
+    <h2>Find out what's exposed before someone else does.</h2>
+    <p>Send us your domain and we'll have a Statement of Work back to you same day. No obligation, no sales call required.</p>
+    <a href="mailto:info@marinardt.com" class="cta-email">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      info@marinardt.com
+    </a>
+    <p class="cta-sub">Based in New Jersey &nbsp;·&nbsp; Serving businesses across the region &nbsp;·&nbsp; Marinardt Advisors LLC</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Marinardt<span>.</span> Advisors LLC</div>
+  <p>© 2025 Marinardt Advisors LLC. All rights reserved. &nbsp;·&nbsp; New Jersey, USA</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
